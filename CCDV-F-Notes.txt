@@ -39,7 +39,6 @@ Repository : https://github.com/termidy/CCDV-F-practice/tree/main
 
 4. RAG (Retrieval-Augmented Generation)?
 
-- RAG is one of the most important concepts for enterprise LLM applications.
 - RAG stands for Retrieval-Augmented Generation. It allows an LLM to answer questions using external information retrieved from documents or databases.
 
 5. AI Agents
@@ -88,5 +87,77 @@ usage: Input and output token consumption.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ** Production API Integration **
+
+- We can pass text, image, document type in request to the Claude API.
+- We can send within inline request or if we have file we can send using file API then we will get file_id for next request onward we just need to send file_id.
+- History goes to shared store
+
+1. Giving Claude Your Data
+
+A. Inline data
+- Inline means directly sending the data inside your API request (prompt).
+
+B. File API
+- File API means uploading a file and allowing Claude to work with its contents.
+
+C. Citation
+- Citation means asking Claude to provide references showing where its answer came from in the supplied source material.
+
+D. Tool
+- Tool means giving Claude the ability to request an external action or retrieve information from another system.
+
+2. Asynchronous multiple Claude calls
+
+- Instead of awaiting for the response from Claude we can send multiple request at once and wait for same time we will get response for all request.
+
+3. Streaming
+
+- Just adding stream=true while calling Claude we can enable streaming.
+- It will return response in token once we get last token that will be our complete response.
+- Here time required to complete and get response will be same.
+
+A. Server-Sent Events (SSE)
+- Server-Sent Events (SSE) is a communication mechanism in which a server continuously sends updates to a client over a single HTTP connection.
+
+B. Event Sequence
+- When Claude streams a response, it doesn't simply send random pieces of text. It sends a sequence of structured events.
+
+4. Cloud Through Cloud Platform
+
+A. Amazon bedrock
+B. Google Cloud 
+C. Microsoft Foundry
+
+- Platform is chosen based on account, billing, data rules and features
+- Change is how we authenticate not using API key
+- Model ID will be different based on cloud
+- Retirement date will be different based on cloud
+- It has it's own different type of limit set
+ 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Tool Use, Prompts snd Structured Output **
+
+1. Tool Use
+
+- Claude can't access our database directly, but our code can so Claude can call our code and code will help to get data from db.
+- Claude returns stop reason as tool_use then based on that our code know that we need to call our method and then again we sent Claude tool_use response with method result based on that Claude gives final response to the user
+
+2. Structured output
+
+- We can define schema for output response so Claude will use same schema and provide response in defined format
+
+3. Prompt Architecture
+
+- Clear instruction, Output constraint , zero-, single-,few/multi-shot prompting
+
+4. Iterative Refinement
+
+- If any prompt fails do the changes and execute all test against the changes
+- Holdout Set = Unseen data reserved for final evaluation.
+
+5. Preventing Drift and Bloat
+
+- Drift: Gradual deviation of an LLM from its original instructions, objectives, or expected behavior.
+- Bloat: Accumulation of unnecessary information in prompts or conversation context, increasing token usage, cost, and complexity.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
