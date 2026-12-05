@@ -2,6 +2,33 @@ Repository : https://github.com/termidy/CCDV-F-practice/tree/main
 
 ** LLM Fundamental **
 
+Technology	Primary purpose				Example
+AI	        Perform intelligent tasks		Fraud detection system
+ML		Learn patterns from data		Transaction classification
+Deep Learning	Learn complex representations		Image recognition
+LLM		Understand and generate language	Claude
+
+1. Tokenization
+- A token is a unit of text processed by a language model.
+- Tokens provide a bridge between text and numerical model processing.
+
+2. Embeddings – Converting tokens into numerical vectors
+- Tokenization gives us numerical IDs, but token IDs alone do not represent semantic meaning.
+- An embedding is a numerical vector representing information in a multidimensional mathematical space.
+
+Token IDs			Embeddings
+Numerical identifiers		Numerical vectors
+Identify tokens			Represent learned token information
+Usually one integer per token	Multiple numerical dimensions per token
+Used to look up embeddings	Used as neural network input representations
+
+3. Transformer Architecture – The foundation of modern LLMs
+- Transformers introduced a highly effective way of processing relationships between tokens using attention mechanisms, allowing much more parallelism during training.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+==========================================================================================================================================================================================
+** LLM Fundamental **
+
 - LLM stands for Large Language Model. It is a deep learning model trained on large amounts of text data to understand and generate human-like language.
 
 1. Tokens and Tokenization
