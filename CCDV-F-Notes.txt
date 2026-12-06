@@ -34,10 +34,6 @@ Used to look up embeddings	Used as neural network input representations
 6. RAG – Retrieval-Augmented Generation
 - It is an application architecture that combines external information retrieval with LLM-generated responses.
 
-
-
-export ANTHROPIC_API_KEY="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"
-export ANTHROPIC_MODEL="claude-haiku-5-5"
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ==========================================================================================================================================================================================
