@@ -24,6 +24,20 @@ Used to look up embeddings	Used as neural network input representations
 
 3. Transformer Architecture – The foundation of modern LLMs
 - Transformers introduced a highly effective way of processing relationships between tokens using attention mechanisms, allowing much more parallelism during training.
+
+4. Inference – How Claude generates a response
+- Inference is the process of using a trained model to generate predictions or outputs from new input data.
+
+5. Context window and model memory
+- A context window is the amount of information a model can process within a particular request or interaction context, measured in tokens.
+
+6. RAG – Retrieval-Augmented Generation
+- It is an application architecture that combines external information retrieval with LLM-generated responses.
+
+
+
+export ANTHROPIC_API_KEY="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"
+export ANTHROPIC_MODEL="claude-haiku-5-5"
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ==========================================================================================================================================================================================

@@ -1,0 +1,11 @@
+
+server:
+  port: 8080
+
+anthropic:
+  api:
+    url: https://api.anthropic.com
+    key: ${ANTHROPIC_API_KEY}
+    version: "2026-10-21"
+    model: ${ANTHROPIC_MODEL}
+    max-tokens: 500
