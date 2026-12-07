@@ -35,8 +35,11 @@ Used to look up embeddings	Used as neural network input representations
 - It is an application architecture that combines external information retrieval with LLM-generated responses.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Claude Models and Model Architecture **
 
-==========================================================================================================================================================================================
+
+
+================================================================================================================================================================================================
 ** LLM Fundamental **
 
 - LLM stands for Large Language Model. It is a deep learning model trained on large amounts of text data to understand and generate human-like language.

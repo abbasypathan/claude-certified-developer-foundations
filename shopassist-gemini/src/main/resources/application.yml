@@ -1,0 +1,7 @@
+server:
+  port: 8080
+
+gemini:
+  api:
+    key: ${GOOGLE_API_KEY}
+    model: gemini-3.5-flash
