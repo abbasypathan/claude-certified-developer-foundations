@@ -1,6 +1,6 @@
 Repository : https://github.com/termidy/CCDV-F-practice/tree/main
 
-** LLM Fundamental **
+** LLM Fundamental ** (Git Repository service - shopassist)
 
 Technology	Primary purpose				Example
 AI	        Perform intelligent tasks		Fraud detection system
@@ -24,6 +24,10 @@ Used to look up embeddings	Used as neural network input representations
 
 3. Transformer Architecture – The foundation of modern LLMs
 - Transformers introduced a highly effective way of processing relationships between tokens using attention mechanisms, allowing much more parallelism during training.
+- Self-attention: Helps incorporate relevant information from other tokens.
+- Feed-forward networks: Apply learned transformations to token representations.
+- Normalization: Helps maintain stable numerical behavior during neural network processing.
+- Residual connections: Allow information to flow through deeper network layers.
 
 4. Inference – How Claude generates a response
 - Inference is the process of using a trained model to generate predictions or outputs from new input data.
@@ -35,9 +39,114 @@ Used to look up embeddings	Used as neural network input representations
 - It is an application architecture that combines external information retrieval with LLM-generated responses.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-** Claude Models and Model Architecture **
+** Claude Models and Model Architecture ** (Git Repository service - shopassist-1)
 
+- Claude is not a single model. It is a family of models with different capability, performance, latency and cost characteristics.
 
+1. Claude model families
+- Haiku, Sonnet, Opus, Fable, Mythos
+
+2. Understanding Claude model identifiers
+- Can be use as full version including with release date
+- Alias model version as per below, possible that it will not point to latest release model follow official document
+
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 500,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain Java microservices."
+    }
+  ]
+}
+
+3. Claude model architecture – Internal working
+- Input processing -> Tokenization -> Embedding generation -> Transformer processing -> Output generation -> API response
+
+4. Context window and output limits across Claude models
+- A context window is the maximum amount of information that a model can process within a request context, measured in tokens.
+- It may contain:
+	- System instructions.
+	- User messages.
+	- Assistant messages.
+	- Tool definitions.
+	- Tool results.
+	- Images and documents.
+	- Other supported content.
+
+5. Extended thinking and adaptive thinking
+- Extended thinking is a Claude capability that allows supported models to perform additional internal reasoning before generating their final answer.
+- Adaptive thinking allows supported models to dynamically determine how much additional thinking is appropriate for a task.
+
+{
+  "model": "claude-opus-4-8",
+  "max_tokens": 16000,
+  "thinking": {
+    "type": "adaptive"
+  },
+  "output_config": {
+    "effort": "high"
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Analyze these two conflicting warranty documents."
+    }
+  ]
+}
+
+- The effort parameter controls how much reasoning effort the model should apply where supported.
+
+6. Model parameters and generation configuration
+
+model : Identifies the Claude model that should process the request.
+
+max_tokens : Controls the maximum number of tokens Claude can generate in its response.
+
+temperature : Historically, temperature controlled the randomness of token sampling.
+	      Lower temperature: More concentrated sampling distribution.
+              Higher temperature: More varied sampling distribution.
+
+top_p : Top-p is a sampling strategy called nucleus sampling. It restricts candidate tokens to a set whose cumulative probability reaches the specified threshold.
+        A = 0.50
+	B = 0.25
+	C = 0.15
+	D = 0.10
+	If the top-p threshold is 0.75, the candidate set may contain A and B.
+
+top_k : Top-k sampling limits the candidate token set to the K highest-scoring candidates.
+	top_k = 3
+
+	Candidate tokens:
+	A
+	B
+	C
+	Only the top three candidates remain eligible for sampling.
+
+7. Model capabilities and tool use
+
+- A tool is an external function or capability that Claude can request your application to execute.
+
+{
+  "name": "checkInventory",
+  "description": "Checks the available stock for a product in a city.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "productId": {
+        "type": "integer"
+      },
+      "city": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "productId",
+      "city"
+    ]
+  }
+}
 
 ================================================================================================================================================================================================
 ** LLM Fundamental **
