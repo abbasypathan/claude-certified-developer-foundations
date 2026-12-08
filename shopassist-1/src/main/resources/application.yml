@@ -9,7 +9,7 @@ anthropic:
     version: "2026-10-21"
     max-tokens: 500
   models:
-    default: ${ANTHROPIC_MODEL}
+    default-model: ${ANTHROPIC_MODEL}
     classification: ${CLAUDE_HAIKU_MODEL}
     general: ${CLAUDE_SONNET_MODEL}
     complex: ${CLAUDE_OPUS_MODEL}

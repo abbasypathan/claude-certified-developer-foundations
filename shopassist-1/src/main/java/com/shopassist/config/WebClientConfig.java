@@ -13,14 +13,14 @@ public class WebClientConfig {
             ClaudeConfig config) {
 
         return builder
-                .baseUrl(config.url())
+                .baseUrl(config.getApi().getUrl())
                 .defaultHeader(
                         "x-api-key",
-                        config.key()
+                        config.getApi().getKey()
                 )
                 .defaultHeader(
                         "anthropic-version",
-                        config.version()
+                        config.getApi().getVersion()
                 )
                 .defaultHeader(
                         "Content-Type",

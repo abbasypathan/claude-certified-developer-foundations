@@ -1,17 +1,16 @@
 package com.shopassist.router;
 
-import com.shopassist.config.AnthropicModelsProperties;
+import com.shopassist.config.ClaudeConfig;
 import com.shopassist.config.ClaudeTaskType;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ClaudeModelSelector {
 
-    private final AnthropicModelsProperties properties;
+    private final ClaudeConfig config;
 
-    public ClaudeModelSelector(
-            AnthropicModelsProperties properties) {
-        this.properties = properties;
+    public ClaudeModelSelector(ClaudeConfig config) {
+        this.config = config;
     }
 
     public String selectModel(ClaudeTaskType taskType) {
@@ -19,13 +18,13 @@ public class ClaudeModelSelector {
         return switch (taskType) {
 
             case CLASSIFICATION ->
-                    properties.getModels().getClassification();
+                    config.getModels().getClassification();
 
             case GENERAL ->
-                    properties.getModels().getGeneral();
+                    config.getModels().getGeneral();
 
             case COMPLEX ->
-                    properties.getModels().getComplex();
+                    config.getModels().getComplex();
         };
     }
 }
