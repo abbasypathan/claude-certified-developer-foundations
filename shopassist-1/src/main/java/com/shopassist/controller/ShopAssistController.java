@@ -29,24 +29,7 @@ public class ShopAssistController {
         ClaudeMessageResponse response =
                 claudeService.sendMessage(request.question(),ClaudeTaskType.CLASSIFICATION);
 
-        String answer = response.content()
-                .stream()
-                .filter(content ->
-                        "text".equals(content.type()))
-                .map(ClaudeMessageResponse.Content::text)
-                .filter(text -> text != null)
-                .reduce((first, second) ->
-                        first + "\n" + second)
-                .orElse("");
-
-        ChatResponse chatResponse = new ChatResponse(
-                answer,
-                response.model(),
-                response.usage().inputTokens(),
-                response.usage().outputTokens()
-        );
-
-        return ResponseEntity.ok(chatResponse);
+        return toChatResponse(response);
     }
 
     @PostMapping("/classify")
@@ -57,24 +40,7 @@ public class ShopAssistController {
                 request.question(),
                 ClaudeTaskType.CLASSIFICATION
         );
-        String answer = response.content()
-                .stream()
-                .filter(content ->
-                        "text".equals(content.type()))
-                .map(ClaudeMessageResponse.Content::text)
-                .filter(text -> text != null)
-                .reduce((first, second) ->
-                        first + "\n" + second)
-                .orElse("");
-
-        ChatResponse chatResponse = new ChatResponse(
-                answer,
-                response.model(),
-                response.usage().inputTokens(),
-                response.usage().outputTokens()
-        );
-
-        return ResponseEntity.ok(chatResponse);
+        return toChatResponse(response);
     }
 
     @PostMapping("/analyze")
@@ -86,14 +52,17 @@ public class ShopAssistController {
                 ClaudeTaskType.COMPLEX
         );
 
+        return toChatResponse(response);
+    }
+
+    private ResponseEntity<ChatResponse> toChatResponse(
+            ClaudeMessageResponse response) {
         String answer = response.content()
                 .stream()
-                .filter(content ->
-                        "text".equals(content.type()))
+                .filter(content -> "text".equals(content.type()))
                 .map(ClaudeMessageResponse.Content::text)
                 .filter(text -> text != null)
-                .reduce((first, second) ->
-                        first + "\n" + second)
+                .reduce((first, second) -> first + "\n" + second)
                 .orElse("");
 
         ChatResponse chatResponse = new ChatResponse(
