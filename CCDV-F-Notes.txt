@@ -147,7 +147,53 @@ top_k : Top-k sampling limits the candidate token set to the K highest-scoring c
     ]
   }
 }
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+** Claude Platform and Cloud Integrations **
+
+1. Anthropic Direct API – call Claude directly through Anthropic.
+2. Amazon Bedrock – access Claude through AWS.
+3. Microsoft Foundry (Azure) – access Claude through Microsoft's platform.
+
+Request :
+
+{
+  "model": "claude-haiku-4-5",
+  "max_tokens": 500,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Suggest three laptops for software development."
+    }
+  ]
+}
+
+Response :
+
+{
+  "id": "msg_example123",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-4-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "Here are three laptop recommendations..."
+    }
+  ],
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 35,
+    "output_tokens": 82
+  }
+}
+
+- id : identifies the message.
+- model : indicates the model used.
+- content : contains the generated content blocks.
+- stop_reason : indicates why generation stopped.
+- usage : provides token consumption information.
+	
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
