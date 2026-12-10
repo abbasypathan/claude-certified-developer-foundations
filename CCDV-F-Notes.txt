@@ -193,7 +193,54 @@ Response :
 - content : contains the generated content blocks.
 - stop_reason : indicates why generation stopped.
 - usage : provides token consumption information.
-	
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Tokens, Context Windows and Sampling **
+
+* Tokens – how Claude reads input and generates output.
+* Context windows – how much information Claude can consider in a single request.
+* Sampling – how Claude selects the next token and why the same prompt can produce different responses.
+
+1. Understanding tokens and tokenization
+- A token is a unit of text processed by a language model.
+- Tokenization is the process of dividing input text into tokens and mapping those tokens to token IDs. The reverse process is called decoding.
+
+2. Token counting and estimation
+- POST https://api.anthropic.com/v1/messages/count_tokens
+
+3. Context windows and context capacity
+- A context window is the maximum amount of information a model can consider while processing a request and generating its response.
+
+4. Context-window overflow and management
+- Context-window overflow occurs when the combined input and generated output requirements exceed the model's available context capacity or the API's applicable request constraints.
+- Instead of sending every historical message, summarize earlier conversation turns.
+- Instead of sending an entire knowledge base, retrieve only the relevant chunks(RAG).
+
+5. Maximum output tokens
+- max_tokens specifies the maximum number of tokens Claude can generate for a response.
+
+{
+  "model": "claude-haiku-5-5",
+  "max_tokens": 500,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain Java microservices."
+    }
+  ]
+}
+
+6. Sampling and next-token prediction
+- Sampling is a method for selecting a token from the probability distribution produced by the language model.
+- Autoregressive generation : Model generates one token at a time, and each generated token becomes part of the context used to generate the next token.
+
+7. Temperature
+- Temperature is a sampling parameter historically used to control the randomness of token selection.
+- In general LLM terminology:
+	Lower temperature makes the output more focused and predictable.
+	Higher temperature makes the output more varied and less predictable.
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
