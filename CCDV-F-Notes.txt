@@ -240,6 +240,44 @@ Response :
 - In general LLM terminology:
 	Lower temperature makes the output more focused and predictable.
 	Higher temperature makes the output more varied and less predictable.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Messages API Fundamentals **
+
+- The Messages API is an HTTP API provided by Anthropic that allows an application to communicate with Claude models.
+- The Messages API is stateless: each request is processed based on the content supplied in that request. Your application is responsible for maintaining and sending relevant conversation history.
+
+1. Understanding request parameters
+
+Parameter	Data type	Required?	Purpose
+model		String		Yes		Selects the model
+max_tokens	Integer		Yes		Maximum output-token allowance
+messages	Array		Yes		Conversation input
+system		String or array	No		System instructions
+stream		Boolean		No		Enables streaming
+stop_sequences	Strings Array   No		Custom stopping sequences
+metadata	Object		No		Request-associated metadata
+thinking	Object		No		Configures supported thinking behavior
+tools		Array		No		Provides tool definitions
+tool_choice	Object		No		Controls tool selection
+output_config	Object		No		Configures output, including supported structured formats
+service_tier	String		No		Selects an applicable service tier
+
+2. Understanding output parameters
+
+Field		Meaning
+id		Unique message identifier
+type		Response object type
+role		Speaker, normally assistant
+model		Model used
+content		Generated content blocks
+stop_reason	Why generation stopped
+stop_sequence	Matched custom stopping sequence, if applicable
+usage		Token usage and related metrics
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Messages, Roles and Content Blocks **
 
 ================================================================================================================================================================================================
 ** LLM Fundamental **
