@@ -1,0 +1,15 @@
+
+server:
+  port: 8080
+
+anthropic:
+  api:
+    url: https://api.anthropic.com
+    key: ${ANTHROPIC_API_KEY}
+    version: "2026-10-21"
+    max-tokens: 500
+  models:
+    default-model: ${ANTHROPIC_MODEL}
+    classification: ${CLAUDE_HAIKU_MODEL}
+    general: ${CLAUDE_SONNET_MODEL}
+    complex: ${CLAUDE_OPUS_MODEL}

@@ -277,7 +277,66 @@ usage		Token usage and related metrics
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-** Messages, Roles and Content Blocks **
+** Messages, Roles and Content Blocks ** (Git Repository service - shopassist-2)
+
+1. Understanding the message structure
+- A Messages API request contains a messages array. Each element represents one message in the conversation.
+- A message represents a conversation entry; a content block represents one piece of information within that entry.
+
+{
+  "role": "user",
+  "content": "What is the return policy?"
+}
+
+- role identifies who is speaking.
+- content contains what that participant is sending.
+
+{
+  "model": "YOUR_CONFIGURED_MODEL",
+  "max_tokens": 500,
+  "system": "You are ShopAssist, an assistant that helps customers understand products. Do not invent product prices.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is the price of the iPhone 17?"
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I can help you check the product price."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Does it come in different storage variants?"
+    }
+  ]
+}
+
+2. Image content blocks
+- Claude's vision capability allows it to receive images as part of a message.
+
+{
+  "type": "image",
+  "source": {
+    "type": "base64",
+    "media_type": "image/jpeg",
+    "data": "BASE64_ENCODED_IMAGE_DATA"
+  }
+}
+
+OR
+
+{
+  "type": "image",
+  "source": {
+    "type": "url",
+    "url": "https://example.com/product-image.jpg"
+  }
+}
 
 ================================================================================================================================================================================================
 ** LLM Fundamental **
@@ -538,5 +597,9 @@ C. Microsoft Foundry
 
 2. MCP Server
 - 
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Agents & Workflows **
+
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
