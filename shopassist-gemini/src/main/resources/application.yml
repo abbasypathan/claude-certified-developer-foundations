@@ -2,6 +2,9 @@ server:
   port: 8080
 
 gemini:
-  api:
-    key: ${GOOGLE_API_KEY}
-    model: gemini-3.5-flash
+  api-key: ${GOOGLE_API_KEY}
+  max-output-tokens: 2048
+  models:
+    classification: ${GEMINI_CLASSIFICATION_MODEL}
+    general: ${GEMINI_GENERAL_MODEL}
+    complex: ${GEMINI_COMPLEX_MODEL}

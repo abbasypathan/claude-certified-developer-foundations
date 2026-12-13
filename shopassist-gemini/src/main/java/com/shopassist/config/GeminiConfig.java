@@ -1,19 +1,23 @@
 package com.shopassist.config;
 
-import com.google.genai.Client;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@Configuration
+@Getter
+@Setter
+@ConfigurationProperties(prefix = "gemini")
 public class GeminiConfig {
 
-    @Bean
-    public Client geminiClient(
-            @Value("${gemini.api.key}") String apiKey) {
+    private String apiKey;
+    private Integer maxOutputTokens = 500;
+    private Models models = new Models();
 
-        return Client.builder()
-                .apiKey(apiKey)
-                .build();
+    @Getter
+    @Setter
+    public static class Models {
+        private String classification;
+        private String general;
+        private String complex;
     }
 }
