@@ -338,6 +338,10 @@ OR
   }
 }
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Multi-turn Conversations and Conversation Management **
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
@@ -601,5 +605,41 @@ C. Microsoft Foundry
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ** Agents & Workflows **
 
+- An Agent is an AI system that autonomously understands a goal, makes decisions, plans steps, uses tools, and executes actions to achieve the desired outcome with minimal human intervention.
+- A Workflow is a predefined sequence of steps where tasks are executed in a structured order, following predefined logic and conditions, with limited or no autonomous decision-making.
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Model Selection and Optimization **
+
+1. Extended Thinking : older material and code, we can set token budget for thinking
+2. Adaptive Thinking : Model decides how much based on task
+
+- Another terms effort is signal for deciding how much work to do not a budget. low/medium/high/xhigh/max
+- Another one called fast mode, it will execute write token in 2x speed and charge also 2x. Quality and quantity will be same
+
+- Prompt Caching is a technique that allows Claude to reuse previously processed prompt content instead of repeatedly processing the same content in subsequent API requests.
+
+{
+  "model": "YOUR_CLAUDE_MODEL",
+  "max_tokens": 1024,
+  "system": [
+    {
+      "type": "text",
+      "text": "You are ShopAssist, an AI shopping assistant. Help customers with products, orders and refunds.",
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Find the best laptop under 50000."
+    }
+  ]
+}
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Engineering Practice, Configuration and Claude Code **
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
