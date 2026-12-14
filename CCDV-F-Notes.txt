@@ -662,7 +662,45 @@ C. Microsoft Foundry
 3. Tools
 - Tools allow Claude Code to perform actions instead of only generating text.
 
-4. Permissions and Security
+4. Rules
+- Rules are reusable instructions that guide Claude's behaviour while working on your project.
+- They help define:
+	- Which tools and libraries to prefer.
+	- Coding standards and conventions.
+	- Security requirements.
+	- API design standards.
+	- Testing requirements.
+	- Project-specific development practices.
+
+- Create .claude/rules/tools.md
+
+# Development Tools Rules
+
+## Build Tool
+- Use Maven for dependency management.
+- Use Maven Wrapper (./mvnw) to execute builds.
+- Do not introduce Gradle.
+
+## Java Version
+- Use Java 21.
+- Follow modern Java coding practices.
+
+## Testing
+- Use JUnit 5 and Mockito.
+- Run ./mvnw test after code changes.
+- Write unit tests for new business logic.
+
+## Code Quality
+- Follow clean code principles.
+- Avoid unnecessary dependencies.
+- Do not introduce unused imports.
+- Handle exceptions appropriately.
+
+## Git
+- Do not commit changes automatically.
+- Do not push code without user approval.
+
+5. Permissions and Security
 - Permissions provide controlled access to tools and resources, helping balance agent autonomy with security.
 - Example :
 {
@@ -677,11 +715,11 @@ C. Microsoft Foundry
   }
 }
 
-5. MCP Integration with Claude Code
+6. MCP Integration with Claude Code
 - MCP stands for Model Context Protocol. It is an open standard that allows AI applications to connect with external tools, services, and data sources.
 - Example : access git/jira ticket
 
-6. Skills, Hooks and Subagents
+7. Skills, Hooks and Subagents
 
 A. Skills
 - Skills are reusable instructions and workflows that teach Claude Code how to perform specific tasks.
@@ -794,7 +832,7 @@ Output:
 5. Recommendations
 
 
-7. Context Management and Sessions
+8. Context Management and Sessions
 
 A. Sessions
 - A session represents an ongoing conversation between the developer and Claude Code.
@@ -813,7 +851,7 @@ B. Context Window
 C. Context Compaction
 - Context compaction reduces the amount of conversation information by summarizing earlier interactions.
 
-8. Claude Code CLI Commands
+9. Claude Code CLI Commands
 
 Command			Short description
 claude			Start an interactive Claude Code session.
