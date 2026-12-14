@@ -641,5 +641,175 @@ C. Microsoft Foundry
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ** Engineering Practice, Configuration and Claude Code **
 
+- Claude Code is an agentic coding tool developed by Anthropic that helps developers understand, build, modify, debug, and maintain software projects using natural language instructions.
+-It can:
+	- Read and understand project files.
+	- Search across an entire codebase.
+	- Create and modify source files.
+	- Execute terminal commands.
+	- Run tests and analyze failures.
+	- Debug application issues.
+	- Refactor existing implementations.
+	- Work with Git.
+	- Interact with external tools through MCP.
+
+1. Project Context
+- Project context is the information Claude Code needs to understand your application before making changes.
+
+2. CLAUDE.md
+- CLAUDE.md is a Markdown file used to provide persistent instructions and project-specific context to Claude Code.
+
+3. Tools
+- Tools allow Claude Code to perform actions instead of only generating text.
+
+4. Permissions and Security
+- Permissions provide controlled access to tools and resources, helping balance agent autonomy with security.
+- Example :
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn test)",
+      "Bash(git status)"
+    ],
+    "deny": [
+      "Bash(git push --force)"
+    ]
+  }
+}
+
+5. MCP Integration with Claude Code
+- MCP stands for Model Context Protocol. It is an open standard that allows AI applications to connect with external tools, services, and data sources.
+- Example : access git/jira ticket
+
+6. Skills, Hooks and Subagents
+
+A. Skills
+- Skills are reusable instructions and workflows that teach Claude Code how to perform specific tasks.
+- Key points:
+	- Skills are reusable.
+	- Skills can contain instructions and supporting files.
+	- Skills can be invoked manually or automatically when relevant, depending on configuration.
+	- They help standardize repetitive tasks.
+
+- Create .claude/skills/java-code-review/SKILL.md and use below format
+
+---
+name: java-code-review
+description: Review Java and Spring Boot code for quality, security, performance, and maintainability.
+---
+
+# Java Code Review
+
+When reviewing Java code:
+
+1. Follow SOLID principles.
+2. Check dependency injection.
+3. Identify unnecessary database calls.
+4. Check exception handling.
+5. Identify security vulnerabilities.
+6. Review REST API design.
+7. Check logging practices.
+8. Review JUnit and Mockito test coverage.
+
+## Output Format
+
+For every finding provide:
+
+- File name
+- Issue description
+- Severity: Critical / High / Medium / Low
+- Recommended solution
+- Example corrected code
+
+Do not modify files unless explicitly requested.
+
+B. Hooks
+- Hooks are predefined actions that execute automatically when specific events occur in Claude Code.
+- Particular action we need to perform after particular task for example after editing file format code
+
+- Create .claude/settings.json and use below json format
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo File edit completed"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+
+Skills					Hooks
+Reusable AI instructions		Automated event-driven actions
+Guide Claude on how to perform tasks	Execute configured commands or other actions
+Can be invoked when relevant		Trigger when configured events occur
+Example: Java code review		Example: Run formatter after editing
+
+C. Subagents
+- Subagents are specialized agents that can handle delegated tasks independently from the main Claude Code agent.
+
+- Create .claude/agents/java-reviewer.md and use below format
+
+---
+name: java-reviewer
+description: Reviews Java and Spring Boot code for code quality, architecture, performance, and maintainability.
+tools: Read, Grep, Glob
+model: sonnet
+---
+
+You are a Senior Java Backend Code Reviewer.
+
+Your responsibilities:
+
+1. Analyze Java classes and interfaces.
+2. Review Spring Boot architecture.
+3. Identify SOLID principle violations.
+4. Identify duplicate code.
+5. Review dependency injection.
+6. Identify performance issues.
+7. Review exception handling.
+8. Check REST API design.
+
+Rules:
+
+- Do not modify source files.
+- Do not execute destructive commands.
+- Provide findings with severity.
+- Include file paths and recommendations.
+
+Output:
+
+1. Summary
+2. Critical Issues
+3. High Priority Issues
+4. Medium Priority Issues
+5. Recommendations
+
+
+7. Context Management and Sessions
+
+A. Sessions
+- A session represents an ongoing conversation between the developer and Claude Code.
+
+B. Context Window
+- The context window is the amount of information the model can consider during a particular interaction.
+- It can contain:
+	- User instructions.
+	- Conversation history.
+	- Relevant source files.
+	- Tool results.
+	- CLAUDE.md instructions.
+	- Skill instructions.
+	- System instructions.
+
+C. Context Compaction
+- Context compaction reduces the amount of conversation information by summarizing earlier interactions.
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
