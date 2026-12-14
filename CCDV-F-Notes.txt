@@ -696,6 +696,7 @@ A. Skills
 ---
 name: java-code-review
 description: Review Java and Spring Boot code for quality, security, performance, and maintainability.
+//we can have other config here to triggered automatically or manually 
 ---
 
 # Java Code Review
@@ -761,6 +762,7 @@ name: java-reviewer
 description: Reviews Java and Spring Boot code for code quality, architecture, performance, and maintainability.
 tools: Read, Grep, Glob
 model: sonnet
+//we can have other config here to triggered automatically or manually 
 ---
 
 You are a Senior Java Backend Code Reviewer.
@@ -811,5 +813,68 @@ B. Context Window
 C. Context Compaction
 - Context compaction reduces the amount of conversation information by summarizing earlier interactions.
 
+8. Claude Code CLI Commands
+
+Command			Short description
+claude			Start an interactive Claude Code session.
+"claude ""task"""	Start Claude Code with an initial instruction.
+"claude -p ""task"""	Execute a prompt in non-interactive mode and exit.
+claude -c		Continue the most recent conversation in the current directory.
+claude -r		Resume a previous conversation.
+claude --help		Display CLI help.
+claude --version	Display installed version.
+claude update		Update Claude Code.
+claude doctor		Diagnose installation and environment problems.
+claude mcp		Manage MCP server configurations.
+
+/help			Display available commands and help.
+/clear			Clear conversation history and start fresh.
+/compact		Summarize conversation to free context space.
+/resume			Resume a previous session.
+/continue		Alias for resuming the previous session.
+/rename			Rename the current session.
+/branch			Create a separate conversation branch.
+/fork			Fork the conversation into another session.
+/rewind			Roll back conversation and/or code to an earlier checkpoint.
+/exit			Exit Claude Code.
+/quit			Exit Claude Code.
+/btw			Ask a side question without adding it to the main conversation history.
+/export			Export conversation content.
+/copy			Copy the last response or selected content.
+
+/model			View or switch the active Claude model.
+/config			Open configuration settings.
+/settings		Alias for configuration settings.
+/permissions		View or manage tool permissions.
+/effort			Configure reasoning effort, where supported.
+/theme			Change interface theme.
+/vim			Enable or disable Vim-style editing.
+/status			Display account, model, directory, and version information.
+/doctor			Diagnose configuration and installation issues.
+/login			Authenticate with an account.
+/logout			Sign out of the current account.
+
+/context		Visualize current context-window usage.
+/compact		Summarize conversation to reduce context consumption.
+/memory			View or edit CLAUDE.md memory instructions.
+/init			Analyze project and create a starter CLAUDE.md.
+/add-dir		Add another directory to the current session's accessible working directories.
+
+/skills			List available Skills.
+/agents			View guidance for creating and managing Subagents.
+/hooks			View configured Hooks.
+/mcp			Manage MCP server connections and authentication.
+
+/plan			Enter planning mode before implementation.
+/diff			View uncommitted changes and code differences.
+/simplify		Review recently changed code for quality and efficiency.
+/review			Run a code review workflow, where available.
+/feedback		Submit feedback about Claude Code.
+/bug			Report a bug.
+
+/cost			Display session token usage and estimated cost, where supported.
+/usage			Display subscription usage limits and rate-limit information.
+
+.clude/commands/custom_command Our own commands for example skill, hook and subagent (.claude/skill/review-java-code)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
