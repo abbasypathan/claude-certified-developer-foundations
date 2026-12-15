@@ -851,7 +851,22 @@ B. Context Window
 C. Context Compaction
 - Context compaction reduces the amount of conversation information by summarizing earlier interactions.
 
-9. Claude Code CLI Commands
+9. Plugins
+
+- Claude Code Plugins are packages that extend Claude Code with reusable capabilities and configurations.
+- A plugin can bundle multiple Claude Code features together, such as:
+	- Skills
+	- Agents (subagents)
+	- Hooks
+	- Slash commands
+	- MCP server configurations
+	- LSP integrations
+
+10. Template
+
+- Template is a predefined starting structure that helps you create a project, plugin, configuration, or other resource without building everything from scratch.
+
+11. Claude Code CLI Commands
 
 Command			Short description
 claude			Start an interactive Claude Code session.
