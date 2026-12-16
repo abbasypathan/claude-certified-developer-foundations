@@ -930,4 +930,31 @@ claude mcp		Manage MCP server configurations.
 
 .clude/commands/custom_command Our own commands for example skill, hook and subagent (.claude/skill/review-java-code)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Debugging, Testing and Production Quality **
+
+- A production-ready AI application must handle much more:
+    1. Debugging Claude API failures.
+    2. Testing AI responses and application behaviour.
+    3. Validating AI-generated outputs.
+    4. Handling timeouts, retries and rate limits.
+    5. Monitoring token consumption and API costs.
+    6. Securing prompts, API keys and user data.
+    7. Maintaining consistent response quality.
+    8. Handling unexpected model behaviour in production.
+
+- Common Claude API errors
+
+HTTP 	status				Possible reason	Recommended handling
+400	Invalid request or parameters	Fix request construction
+401	Invalid API key			Verify credentials
+403	Permission issue		Check workspace and API access
+404	Invalid endpoint or model	Verify API endpoint and model ID
+413	Request too large		Reduce input size
+429	Rate limit exceeded		Retry with backoff
+500	Internal server error		Retry selectively
+529	API overloaded			Retry with backoff
+Timeout	Claude took too long		Apply timeout and fallback strategy
+
+- Do not log only the final response. Capture useful metadata throughout the request lifecycle.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
