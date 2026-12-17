@@ -956,5 +956,70 @@ HTTP 	status				Possible reason	Recommended handling
 Timeout	Claude took too long		Apply timeout and fallback strategy
 
 - Do not log only the final response. Capture useful metadata throughout the request lifecycle.
+
+- LLM-as-a-Judge : LLM-as-a-Judge is an evaluation technique in which one language model evaluates another model's generated responses against predefined criteria such as correctness, relevance, completeness and safety, producing a score or verdict.
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Security & Safe Deployment **
+
+1. Prompt injection
+- It occurs when malicious instructions are included in user input, documents, images, or retrieved content to manipulate the model's behavior.
+- How to prevent prompt injection
+	1. Clearly separate trusted system instructions from untrusted user content.
+	2. Tell Claude that instructions inside supplied documents are untrusted data.
+	3. Never depend exclusively on the system prompt for security.
+	4. Validate model outputs in the backend.
+	5. Restrict tool permissions and require authorization for sensitive actions.
+	6. Use human approval for high-impact operations. 
+
+2. Sensitive information and data privacy
+- When integrating Claude into enterprise applications, we must protect sensitive information before sending requests to Anthropic.
+
+Examples of sensitive information:
+- Personally identifiable information (PII): name, email, phone number, address.
+- Financial information: account numbers, card details, transaction information.
+- Authentication information: passwords, access tokens, API keys.
+- Enterprise information: internal business documents, customer records, proprietary source code.
+
+Recommended security approach
+- Send only the information required to answer the user's question.
+- Mask sensitive values before sending them to Claude.
+- Your backend must verify authorization before retrieving data and constructing the Claude request.
+
+3. API key and credential security
+- Your Anthropic API key is a secret credential. Anyone possessing the key may be able to make API requests using your account.
+- Use a dedicated secrets manager instead of manually maintaining secrets on production servers.
+
+4. Secure output handling
+- Claude generates responses dynamically. We cannot assume every generated response is valid, safe, or suitable for direct execution.
+- Treat Claude's response as untrusted input.
+
+Perform:
+- Schema validation.
+- Business rule validation.
+- Input sanitization where applicable.
+- Authorization checks.
+- Output encoding before rendering HTML.
+- Parameterized database operations.
+
+5. Secure tool calling and excessive agency
+- This is called the principle of least privilege: provide an AI agent only the minimum functionality and permissions it needs.
+
+6. Rate limiting and resource protection
+
+Protection		Purpose
+Rate limiting		Restrict requests per user/IP
+Input size limit	Prevent extremely large prompts
+Output token limit	Control maximum generated output
+Request timeout	Prevent requests from waiting indefinitely
+Concurrency limit	Restrict simultaneous AI requests
+Daily quota	Control user-level consumption
+Usage monitoring	Detect abnormal consumption
+
+7. Error handling and logging security
+- Use centralized monitoring and alerting for production failures.
+
+8. Secure deployment architecture
+- A production Claude integration should not expose the Anthropic API directly to frontend applications.
+- Use HTTPS for communication between frontend, backend, and Anthropic API. Never transmit credentials over unencrypted connections.
+
 
