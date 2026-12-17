@@ -1022,4 +1022,7 @@ Usage monitoring	Detect abnormal consumption
 - A production Claude integration should not expose the Anthropic API directly to frontend applications.
 - Use HTTPS for communication between frontend, backend, and Anthropic API. Never transmit credentials over unencrypted connections.
 
+9. Guardrail
+- A check that stop or limit s harm
+
 
