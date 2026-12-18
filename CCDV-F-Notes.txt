@@ -342,6 +342,17 @@ OR
 
 ** Multi-turn Conversations and Conversation Management **
 
+1. multi-turn conversation
+- A turn is one interaction in which a user sends a message and Claude produces a response.
+
+Feature			Single-turn		Multi-turn
+Number of interactions	One			Multiple
+Previous messages	Not required		Relevant history is supplied
+Context	Current request	Current request 	plus history
+Application complexity	Lower			Higher
+Storage requirement	Often unnecessary	Usually requires conversation storage
+Example			Text classification	Customer support chatbot
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
