@@ -359,6 +359,76 @@ Example			Text classification	Customer support chatbot
 
 ** Prompt Engineering and System Prompts **
 
+1. Prompt Engineering
+- How to communicate instructions to an LLM so that it produces accurate, consistent, and useful responses. This is called prompt engineering.
+
+  A. Role
+  - A role tells Claude which perspective or behavior to adopt.
+
+  B. Context
+  - Context provides background information necessary to perform the task.
+  
+  C. Task
+  - The task tells Claude what it must accomplish.
+
+  D. Constraints
+  - Constraints define boundaries for the task.
+
+  E. Examples
+  - Examples demonstrate the expected behavior.
+
+  F. Output format
+  - The output format defines how the result should be returned.
+
+2. System prompt versus user prompt
+- A system prompt contains instructions that establish how Claude should behave during a request.
+
+System prompt				User prompt
+Establishes assistant behavior		Supplies the current task
+Usually controlled by application	Often supplied by the customer
+Contains stable instructions		Contains changing request data
+Defines role and general constraints	Defines what the customer wants
+Reused across multiple requests		Changes from request to request
+
+3. Role prompting
+- Role prompting is a technique in which you tell Claude to adopt a particular perspective or professional role.
+
+4. Zero-shot, one-shot and few-shot prompting
+- They describe how many examples you provide to Claude before asking it to perform a task.
+
+5. Structuring prompts using XML tags
+- They are textual delimiters that help Claude distinguish instructions, context, examples, and user-provided data.
+
+6. Prompt decomposition and prompt chaining
+- Break the task into smaller tasks. This is called prompt decomposition.
+- When the output of one model call is used as input to another model call, the process is commonly called prompt chaining.
+
+7. Prompt injection and untrusted content
+- Prompt injection occurs when malicious or manipulative instructions are included in input content and attempt to change how the model behaves.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Tool Use and Function Calling with Claude **
+
+1. Tool use in Claude
+- Tool use is also called function calling. It allows Claude to request that your application perform an operation, such as:
+	- Fetching information from a database.
+	- Calling another REST API.
+	- Checking product availability.
+	- Retrieving a customer's order.
+	- Creating a support ticket.
+	- Processing a payment through an authorized payment service.
+
+2. Types of tools in Claude
+
+A. Client tools
+- These are tools whose execution is handled by your application(Java Code).
+
+B. Anthropic-schema client tools
+- Anthropic also defines schemas for certain capabilities, such as computer use, browser use, bash, and text editing.
+
+C. Server tools
+- Some tools execute on Anthropic's infrastructure. Examples include supported web search, web fetch, and code execution tools.
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
