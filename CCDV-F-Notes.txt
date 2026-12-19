@@ -353,6 +353,12 @@ Application complexity	Lower			Higher
 Storage requirement	Often unnecessary	Usually requires conversation storage
 Example			Text classification	Customer support chatbot
 
+- Claude processes the conversation context that your application supplies; your Spring Boot application owns conversation identity, persistence, history retrieval, isolation, and lifecycle.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Prompt Engineering and System Prompts **
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
