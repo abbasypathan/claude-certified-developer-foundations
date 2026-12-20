@@ -505,6 +505,57 @@ Expected API response
     "output_tokens": 55
   }
 }
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Evaluations, Testing, Graders and Holdout Datasets **
+
+1. LLM evaluation
+- LLM evaluation is the systematic process of measuring the quality of a model's responses against predefined expectations.
+
+2. Evaluation dataset
+- An evaluation dataset is a collection of test cases used to measure how well an AI application performs a particular task.
+
+3. Graders
+- A grader is the mechanism that determines how good or correct a model response is.
+
+  A. Exact-match grader
+    - Compares the actual output with the expected output.
+  
+  B. Rule-based grader
+    - Checks whether an output satisfies predefined rules.
+    Other rules:
+	- Category must be supported.
+	- Sentiment must be supported.
+	- Summary must not be blank.
+	- Confidence must be within range.
+	- A refund must not be claimed as completed without a successful refund transaction.
+
+  C. Semantic grader
+    - Checks whether the generated response has the correct meaning, even if the wording is different.
+
+   D. LLM-based grader
+    - An LLM-based grader uses another model to assess the quality of a response. This is also called an LLM-as-a-Judge approach.
+
+4. Training dataset
+- Used to develop or improve the system.
+
+5. Validation dataset
+- Used during development to compare different prompt versions or configurations.
+
+6. Holdout dataset
+- A holdout dataset is a separate set of examples kept away from prompt development and tuning. You use it to estimate how well your final system performs on previously unseen examples.
+
+7. Overfitting in LLM applications
+- Overfitting happens when a prompt or model configuration performs very well on the examples used during development but poorly on unseen inputs.
+
+8. Regression testing for LLM applications
+- Regression testing checks whether a change introduces problems in functionality that previously worked.
+
+9. Evaluation drift
+- Evaluation drift occurs when the evaluation setup or dataset gradually stops reflecting the behavior, requirements or real-world inputs that the system is supposed to handle.
+
+10. Evaluation dataset bloat
+- Dataset bloat happens when an evaluation suite grows unnecessarily large or contains redundant test cases without adding meaningful coverage.
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
