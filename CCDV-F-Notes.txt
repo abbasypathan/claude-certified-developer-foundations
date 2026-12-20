@@ -429,6 +429,82 @@ B. Anthropic-schema client tools
 
 C. Server tools
 - Some tools execute on Anthropic's infrastructure. Examples include supported web search, web fetch, and code execution tools.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Structured Outputs and JSON Schema Validation **
+
+- Structured output is a way to make Claude return data in a predefined format, most commonly JSON that follows a JSON Schema.
+
+1. JSON Schema
+- JSON Schema is a standard way to describe the expected structure and constraints of JSON data.
+
+{
+  "model": "YOUR_CONFIGURED_MODEL",
+  "max_tokens": 1024,
+  "system": "You are a customer-support classification assistant. Classify the customer message using the provided schema. Do not invent facts.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "My order is delayed and I am unhappy with the delivery."
+    }
+  ],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": ["DELIVERY", "PRODUCT", "PAYMENT", "RETURN", "GENERAL"]
+          },
+          "sentiment": {
+            "type": "string",
+            "enum": ["POSITIVE", "NEGATIVE", "NEUTRAL"]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "requiresHuman": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "category",
+          "sentiment",
+          "confidence",
+          "summary",
+          "requiresHuman"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}
+
+Expected API response
+{
+  "id": "msg_123",
+  "type": "message",
+  "role": "assistant",
+  "model": "YOUR_CONFIGURED_MODEL",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"category\":\"DELIVERY\",\"sentiment\":\"NEGATIVE\",\"confidence\":0.96,\"summary\":\"Customer is unhappy because the order is delayed.\",\"requiresHuman\":true}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 350,
+    "output_tokens": 55
+  }
+}
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
