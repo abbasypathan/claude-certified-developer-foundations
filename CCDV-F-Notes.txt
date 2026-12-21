@@ -556,6 +556,146 @@ Expected API response
 
 10. Evaluation dataset bloat
 - Dataset bloat happens when an evaluation suite grows unnecessarily large or contains redundant test cases without adding meaningful coverage.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Claude Streaming, SSE and Real-Time Responses **
+
+1. Streaming in LLM
+- Streaming is the process of delivering generated content incrementally instead of waiting for the entire response.
+
+2. Server-Sent Events (SSE)
+- It is a web communication mechanism that allows a server to send continuous updates to a client over an HTTP connection.
+- Content-Type: text/event-stream
+- Claude receives a normal HTTP request from your backend and sends response events back through the same HTTP response connection. Your backend can forward those events to the frontend. The customer does not need to send a new request for every generated text fragment.
+- Claude does not simply send arbitrary pieces of text. It sends structured events.
+
+A. message_start
+- Indicates that Claude has started generating a new message.
+
+event: message_start
+data: {
+  "type": "message_start",
+  "message": {
+    "id": "msg_example",
+    "type": "message",
+    "role": "assistant",
+    "content": [],
+    "model": "YOUR_CONFIGURED_MODEL_ID",
+    "stop_reason": null,
+    "usage": {
+      "input_tokens": 25,
+      "output_tokens": 1
+    }
+  }
+}
+
+B. content_block_start
+- Indicates the beginning of a content block.
+- The index identifies the content block.
+
+event: content_block_start
+data: {
+  "type": "content_block_start",
+  "index": 0,
+  "content_block": {
+    "type": "text",
+    "text": ""
+  }
+}
+
+C. content_block_delta
+- This is the most important event for streaming. It contains incremental updates to a content block.
+
+event: content_block_delta
+data: {
+  "type": "content_block_delta",
+  "index": 0,
+  "delta": {
+    "type": "text_delta",
+    "text": "Java is a"
+  }
+}
+
+D. content_block_stop
+- Indicates that the current content block has finished.
+
+event: content_block_stop
+data: {
+  "type": "content_block_stop",
+  "index": 0
+}
+
+E. message_delta
+- Contains changes to the overall message, including completion information.
+
+event: message_delta
+data: {
+  "type": "message_delta",
+  "delta": {
+    "stop_reason": "end_turn",
+    "stop_sequence": null
+  },
+  "usage": {
+    "output_tokens": 45
+  }
+}
+
+F. message_stop
+- Indicates that the complete message stream has ended.
+
+event: message_stop
+data: {
+  "type": "message_stop"
+}
+
+Event			Meaning				Application action
+message_start		Message begins			Record message metadata
+content_block_start	Content block begins		Initialize block
+content_block_delta	Partial content arrives		Append or process delta
+content_block_stop	Block finishes			Finalize block
+message_delta		Message metadata changes	Record stop reason and usage
+message_stop		Stream completes		Finalize response
+ping			Keep-alive			Usually ignore
+error			Stream error			Handle and report failure
+
+3. Streaming deltas
+- Not every content_block_delta contains ordinary text.
+
+A. Text delta
+- Used for normal text responses.
+
+{
+  "type": "content_block_delta",
+  "index": 0,
+  "delta": {
+    "type": "text_delta",
+    "text": "Hello customer"
+  }
+}
+
+B. Input JSON delta
+- Used when Claude generates arguments for a tool call.
+
+{
+  "type": "input_json_delta",
+  "partial_json": "id\":\"P100\"}"
+}
+
+C. Thinking delta
+- When the selected model and thinking configuration support visible thinking output, the stream can contain:
+
+{
+  "type": "thinking_delta",
+  "thinking": "I need to compare the product details..."
+}
+
+Component		Responsibility
+Mono			Zero or one asynchronous result
+Flux			Zero or many asynchronous results
+ServerSentEvent		Represents one SSE event
+WebClient		Makes asynchronous HTTP requests
+TEXT_EVENT_STREAM	Identifies the SSE response format
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
