@@ -794,6 +794,48 @@ C. Files API
   }
 }
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Retrieval-Augmented Generation (RAG) and Embeddings **
+
+1. RAG
+- RAG is an architecture that combines two capabilities:
+  1. Retrieval: Find relevant information from your own knowledge source.
+  2. Generation: Give the retrieved information to an LLM so it can generate an answer based on that information.
+
+- RAG is especially useful when:
+  - Your information changes frequently.
+  - You have private business documents.
+  - You need answers grounded in internal knowledge.
+  - You want to provide source references.
+  - You need to search a large document collection.
+
+2. RAG architecture – complete understanding
+- A RAG system generally has two separate workflows:
+  1. Document ingestion – prepare and store your knowledge.
+  2. Query processing – retrieve relevant knowledge and generate an answer.
+
+A. Document ingestion
+- Document ingestion means preparing your source data so that it can be searched efficiently.
+- Document Ingestion is the process of taking your documents (PDF, Word, TXT, etc.), extracting their content, preparing that content, generating embeddings, and storing everything in your vector database.
+
+B. Chunking
+- divide the document into smaller pieces called chunks.
+
+C. Embeddings
+- Once the text is divided into chunks, each chunk is converted into a numerical representation called an embedding.
+
+D. Vector database
+- The embeddings and associated text are stored in a vector database.
+
+E. Retrieval
+- The application retrieves the most relevant chunks and provides them to Claude.
+
+3. Similarity search and distance calculations
+
+4. RAG vs Fine-tuning
+- RAG: Gives an existing AI model access to your own external data.
+- Fine-tuning: Trains an eligible model further using examples so it learns a desired task pattern, style, or behavior.
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
