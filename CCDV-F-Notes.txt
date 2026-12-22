@@ -1,5 +1,7 @@
 Repository : https://github.com/termidy/CCDV-F-practice/tree/main
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
 ** LLM Fundamental ** (Git Repository service - shopassist)
 
 Technology	Primary purpose				Example
@@ -696,6 +698,102 @@ Flux			Zero or many asynchronous results
 ServerSentEvent		Represents one SSE event
 WebClient		Makes asynchronous HTTP requests
 TEXT_EVENT_STREAM	Identifies the SSE response format
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Multimodal AI with Claude: Vision, Images, PDFs and Document Processing **
+
+- Multimodal AI is an AI system that can process and understand multiple types of input, such as:
+	- Text
+	- Images
+	- Documents
+	- PDFs
+	- Audio
+	- Video, where supported by the model or through preprocessing
+
+1. Claude Vision – Understanding images
+- Claude Vision refers to Claude's ability to process image content and answer questions about visual information.
+
+{
+  "type": "image",
+  "source": {
+    "type": "base64",
+    "media_type": "image/jpeg",
+    "data": "BASE64_ENCODED_IMAGE_DATA"
+  }
+}
+
+A. Base64 image
+- You convert the image bytes into a Base64 string and include them directly in the Messages API request.
+{
+  "type": "image",
+  "source": {
+    "type": "base64",
+    "media_type": "image/jpeg",
+    "data": "BASE64_IMAGE_DATA"
+  }
+}
+
+B. Image URL
+- Instead of sending the image bytes, you can provide a URL.
+{
+  "type": "image",
+  "source": {
+    "type": "url",
+    "url": "https://example.com/product.jpg"
+  }
+}
+
+C. Files API
+- The Files API lets you upload an image once and reference it in subsequent Messages API requests.
+- POST /v1/files
+
+2. Image limits, resolution and token consumption
+- Claude does not simply process every pixel independently. Image processing uses visual patches.
+
+3. PDF document processing with Claude
+- This is especially useful in banking, insurance, e-commerce and document-verification systems.
+
+{
+  "type": "document",
+  "source": {
+    "type": "base64",
+    "media_type": "application/pdf",
+    "data": "BASE64_PDF_DATA"
+  }
+}
+
+{
+  "type": "document",
+  "source": {
+    "type": "url",
+    "url": "https://example.com/invoice.pdf"
+  }
+}
+
+{
+  "type": "document",
+  "source": {
+    "type": "file",
+    "file_id": "file_12345"
+  }
+}
+
+4. Document citations and source references
+- When processing documents, sometimes you want Claude to provide references to the source content supporting its answer.
+
+{
+  "type": "document",
+  "source": {
+    "type": "base64",
+    "media_type": "application/pdf",
+    "data": "BASE64_PDF_DATA"
+  },
+  "citations": {
+    "enabled": true
+  }
+}
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
