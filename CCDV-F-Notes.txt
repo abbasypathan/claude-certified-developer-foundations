@@ -876,6 +876,134 @@ Long-term	Persistent user information
 Episodic	Previous events
 Semantic	General knowledge
 Working		Current task state
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Claude Code, Agent SDK, Skills, Hooks, Subagents and Plugins **
+
+- Claude Code is an AI-powered coding agent. Instead of building our own application around the Messages API and manually implementing every coding operation, we can use Claude Code to understand and work with an existing software project.
+- Claude Code combines three major parts:
+1. Claude model: Understands your request, reasons about the code and decides what action to take.
+2. Built-in tools: Allow the agent to inspect files, search code, edit files and execute terminal commands.
+3. Agent runtime: Manages the conversation, tool execution, permissions, results and continuation of the task.
+
+Feature			Claude Messages API			Claude Code					Claude Agent SDK
+Main purpose		Build AI features into applications	AI-assisted software development		Build custom agents
+Primary user		Application developer			Software developer				Agent developer
+Agent loop		You implement or use an SDK tool runner Built into the coding agent			Provided by the SDK
+File operations		Your application implements them	Built-in tools					Configurable tools
+Terminal execution	Your application implements it		Built-in capability				Available through configured agent tools
+Custom business logic	Your application			Coding task instructions and extensions		Your agent implementation
+Example			ShopAssist chatbot			Fix a ShopAssist bug				Build a research or support agent
+
+1. CLAUDE.md – persistent project instructions
+- It is a Markdown file that contains project-level instructions for Claude Code.
+
+- Project structure
+
+shopassist/
+│
+├── pom.xml
+├── src/
+│
+├── CLAUDE.md
+│
+├── .claude/
+│   ├── rules/
+│   ├── skills/
+│   ├── agents/
+│   └── settings.json
+│
+└── .claude-plugin/
+    └── plugin.json
+
+2. Rules - .claude/rules/
+- Rules are another way to provide instructions to Claude Code. The difference is mainly about organization and loading scope.
+
+shopassist/
+│
+├── CLAUDE.md
+│
+└── .claude/
+    └── rules/
+        ├── java.md
+        ├── controller.md
+        ├── repository.md
+        └── security.md
+
+
+3. Skills – reusable knowledge and workflows
+- A Skill is a reusable set of instructions, knowledge or workflow steps that Claude Code can use when a particular task is required.
+
+shopassist/
+│
+└── .claude/
+    └── skills/
+        │
+        ├── java-code-review/
+        │   └── SKILL.md
+        │
+        ├── unit-test-generator/
+        │   └── SKILL.md
+        │
+        └── api-security-review/
+            └── SKILL.md
+
+4. Hooks – automatic execution at lifecycle events
+- A hook automatically triggers an action when a configured event occurs.
+
+.claude/settings.json
+
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'File modification detected'"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+5. Subagents – delegate tasks to specialized agents
+- A subagent is a separate agent that performs a specific task using its own context.
+
+.claude/
+└── agents/
+    ├── security-reviewer.md
+    ├── performance-reviewer.md
+    └── java-reviewer.md
+
+6. Plugins – package and distribute extensions
+- A plugin is a packaging and distribution mechanism for Claude Code extensions.
+
+shopassist-plugin/
+│
+├── .claude-plugin/
+│   └── plugin.json
+│
+├── skills/
+│   └── java-review/
+│       └── SKILL.md
+│
+├── agents/
+│   └── security-reviewer.md
+│
+├── hooks/
+│   └── hooks.json
+│
+└── README.md
+
+7. MCP integration with Claude Code
+- It provides a standardized way for Claude Code to connect to external tools and services.
+
+8. Claude Code safety and permissions
+- keep least privilege and review permission
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
