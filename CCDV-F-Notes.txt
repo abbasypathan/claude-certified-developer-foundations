@@ -836,6 +836,46 @@ E. Retrieval
 4. RAG vs Fine-tuning
 - RAG: Gives an existing AI model access to your own external data.
 - Fine-tuning: Trains an eligible model further using examples so it learns a desired task pattern, style, or behavior.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Agents, Agentic Workflows and Multi-Agent Systems **
+
+- An AI agent is a system that uses an LLM to decide what action to take, interacts with tools or external systems, observes the results, and continues working towards a goal.
+- Claude is the reasoning model. The surrounding application provides the agent runtime, tools, permissions, state management and execution controls.
+- An agent can dynamically decide which tool to use and what to do next based on its goal and the information it receives.
+
+1. LLM / reasoning engine
+- This is the model that interprets the task and decides what to do next.
+
+2. Types of agentic workflows and patterns
+
+A. Prompt chaining
+- Prompt chaining breaks a task into a fixed sequence of LLM calls.
+
+B. Routing
+- Routing selects an appropriate path based on the user's request.
+
+C. Parallelization
+- Parallelization executes independent operations simultaneously.
+
+D. Orchestrator-worker pattern
+- One agent breaks down a large task and delegates subtasks to workers.
+
+E. Evaluator-optimizer
+- One model or component generates an output, while another evaluates it.
+
+F. Autonomous agent
+- An autonomous agent decides its next actions dynamically.
+
+3. Agent memory
+
+Memory type	Stores
+Short-term	Current conversation
+Long-term	Persistent user information
+Episodic	Previous events
+Semantic	General knowledge
+Working		Current task state
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
