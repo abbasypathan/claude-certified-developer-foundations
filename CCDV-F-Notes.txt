@@ -1007,9 +1007,24 @@ shopassist-plugin/
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-** Claude Code Advanced Workflows, Production Integration and CI/CD **
+** Claude Code Security, Evaluation, Observability and Enterprise Governance **
 
+1. Prompt injection
+- Prompt injection happens when untrusted content contains instructions that attempt to change the behavior of an LLM or agent.
+- Direct prompt injection: the user directly gives malicious instructions.
+- Indirect prompt injection: the model reads malicious instructions from an external source, such as a webpage, document, source-code comment, issue, or tool result.
 
+2. Layered security
+- Deny takes precedence over Ask, and Ask takes precedence over Allow.
+
+3. Sandboxing – limiting the blast radius
+- It limits what the agent can access, modify, or communicate with.
+
+4. Hooks – deterministic actions during an agent workflow
+- A hook is a mechanism for running configured logic at a defined point in Claude Code's lifecycle.
+
+5. Evaluation – how do we know a Claude application works correctly
+- An evaluation is a structured process for measuring the quality of a model, prompt, tool, agent, or complete AI application against defined criteria.
 
 ================================================================================================================================================================================================
 ** LLM Fundamental **
