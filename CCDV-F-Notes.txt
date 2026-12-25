@@ -1026,6 +1026,32 @@ shopassist-plugin/
 5. Evaluation – how do we know a Claude application works correctly
 - An evaluation is a structured process for measuring the quality of a model, prompt, tool, agent, or complete AI application against defined criteria.
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Context Engineering for Claude Applications **
+
+1. Context Engineering
+- Context engineering is the process of designing and maintaining the information supplied to an LLM so it can perform a task accurately.
+
+2. Static context vs dynamic context
+
+- Static context is information that remains relatively consistent across requests.
+Examples:
+- Application role and responsibilities.
+- General business rules.
+- Response formatting instructions.
+- Tool usage guidelines.
+- Company terminology.
+
+Dynamic context changes depending on the current user, request, or application state.
+
+Examples:
+- Current customer ID.
+- Order details.
+- Current inventory.
+- Latest transaction status.
+- Retrieved documents.
+- Conversation history.
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
