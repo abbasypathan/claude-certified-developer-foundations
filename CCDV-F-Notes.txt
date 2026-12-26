@@ -1060,6 +1060,70 @@ Examples:
 1. Context management
 - Context management is the process of controlling the information supplied to Claude across requests so that the model has enough relevant information without exceeding its context limits or carrying unnecessary information.
 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Retrieval-Augmented Generation (RAG) with Claude **
+
+- RAG stands for Retrieval-Augmented Generation. It is an architecture in which an application retrieves relevant information from an external knowledge source and provides that information to an LLM before generating an answer.
+
+1. RAG architecture
+- A RAG application normally has two separate processes:
+1. Document ingestion – prepare and index information.
+2. Query-time retrieval – search and generate an answer.
+
+2. Understanding embeddings
+- An embedding is a numerical representation of text. It converts text into a vector containing floating-point numbers.
+
+Term			Meaning
+Embedding model		Converts text into vectors
+Vector			Numerical representation
+Dimensions		Number of values in a vector
+Similarity		How close two vectors are under a chosen metric
+Cosine similarity	Measures the angle between two vectors
+Euclidean distance	Measures straight-line distance
+Dot product		Measures vector alignment and magnitude
+
+3. Vector database
+- A vector database stores embeddings and supports similarity search.
+
+Popular vector database options:
+Technology	Type
+pgvector	PostgreSQL extension
+Pinecone	Managed vector database
+Weaviate	Vector database
+Milvus		Vector database
+Qdrant		Vector database
+
+4. Document chunking
+- Large document should not stored as one it should split the document into smaller, meaningful pieces. This process is called chunking.
+
+Chunking strategies: 
+Strategy	How it works						Example
+Fixed-size	Split by a chosen token or character size		Every 500 tokens
+Overlapping	Each chunk shares some content with the previous one	500 tokens with 100 overlap
+Sentence-based	Split at sentence boundaries				Every 5 sentences
+Paragraph-based	Split by paragraphs					One or more paragraphs
+Semantic	Split when the topic changes				Warranty vs refund
+Structure-aware	Use document headings and sections			PDF chapter or HTML heading
+
+5. Embedding and indexing process
+- Once documents are chunked, the next step is to generate embeddings. The embedding provider converts each chunk into a numerical vector.
+
+6. Query-time retrieval
+
+7. Reranking
+- A reranker examines the query and candidate documents more deeply and reorders them by relevance.
+
+Technique	Main purpose
+Embedding	Represent semantic meaning
+Vector search	Find semantically similar content
+BM25		Find lexical matches
+Hybrid search	Combine semantic and lexical retrieval
+Reranking	Improve ordering of retrieved candidates
+Generation	Produce the final natural-language response
+
+8. Contextual Retrieval
+- Contextual Retrieval adds a short explanation of where the chunk belongs before generating its embedding.
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
