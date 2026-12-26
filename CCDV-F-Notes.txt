@@ -1052,6 +1052,14 @@ Examples:
 - Latest transaction status.
 - Retrieved documents.
 - Conversation history.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Context Management and Optimization in Claude **
+
+1. Context management
+- Context management is the process of controlling the information supplied to Claude across requests so that the model has enough relevant information without exceeding its context limits or carrying unnecessary information.
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
