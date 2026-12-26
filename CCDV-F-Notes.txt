@@ -1124,6 +1124,30 @@ Generation	Produce the final natural-language response
 
 8. Contextual Retrieval
 - Contextual Retrieval adds a short explanation of where the chunk belongs before generating its embedding.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+** Model Context Protocol (MCP) with Claude: Architecture, Servers, Tools and Production Integration **
+
+- MCP stands for Model Context Protocol. It is an open protocol that standardizes how AI applications connect to external data sources, tools and workflows.
+
+1. MCP architecture
+
+A. MCP Host
+- The host is the AI application that coordinates the entire experience.
+
+B. MCP Client
+- The MCP client is the component inside the host that communicates with one MCP server.
+
+C. MCP Server
+- The server exposes capabilities that an MCP client can discover and use.
+
+2. MCP server capabilities
+- MCP servers can expose three core primitives:
+1. Tools - Tools are executable operations that the AI application can make available to the model.
+2. Resources - Resources expose data that an AI application can read.
+3. Prompts - Prompts are reusable templates exposed by an MCP server.
+
 ================================================================================================================================================================================================
 ** LLM Fundamental **
 
